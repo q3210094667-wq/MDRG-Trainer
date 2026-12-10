@@ -4,6 +4,7 @@
 
 | 脚本 | 用途 |
 | --- | --- |
+| `fetch-bepinex.ps1` | 从 <https://builds.bepinex.dev> 抓 BepInEx 6（IL2CPP / win-x64）并铺成 `payload\`：默认最新 bleeding-edge，`-Version 793` 指定构建，`-WithRuntime` 连 `dotnet\` 一起放，`-OutDir` 改输出目录 |
 | `build.ps1` | 编译单文件 EXE；`-Package` 刷新 `dist\MDRG修改器` 并打 zip；`-Deploy -GameRoot <路径>` 部署到游戏目录 |
 | `probe3.ps1` | 桥接探针，直接发一条命令看原始 JSON 回复：`pwsh -File tools\probe3.ps1 -cmd gv -argsJson '{}'` |
 | `stress.ps1` | 连续请求压测，用于观察插件在大量连接后的表现 |

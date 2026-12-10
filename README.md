@@ -45,9 +45,9 @@
 
 **从源码装配**（仓库里没有 `payload\`）
 
-1. 按「构建」一节编出 `MDRG_Trainer.exe` 和 `MdrgBridge.dll`；
-2. 从 <https://github.com/BepInEx/BepInEx/releases> 取 IL2CPP 版 BepInEx 6，解压到游戏根目录（会得到 `winhttp.dll`、`doorstop_config.ini`、`BepInEx\`）；
-3. 把 `MdrgBridge.dll` 放进 `BepInEx\plugins\`，`MDRG_Trainer.exe` 放哪都行（建议游戏根目录）。
+1. `pwsh -File tools\fetch-bepinex.ps1` —— 从官方构建站 <https://builds.bepinex.dev> 下载 BepInEx 6（IL2CPP / win-x64，默认最新 bleeding-edge，可 `-Version 793` 指定），解压后铺成 `payload\`（`winhttp.dll`、`doorstop_config.ini`、`.doorstop_version`、`BepInEx\`，约 33 MB 下载 / 6.3 MB 落盘）。本作游戏根目录自带 `dotnet\`，所以脚本默认不复制运行时；换没有自带运行时的游戏再加 `-WithRuntime`（+66 MB）;
+2. 按「构建」一节编出 `MDRG_Trainer.exe` 和 `MdrgBridge.dll`，把 `MdrgBridge.dll` 放进 `payload\BepInEx\plugins\`、`MDRG_Trainer.exe` 放进 `payload\`；
+3. 双击 `安装组件.bat`（把整个文件夹复制到游戏根目录），完成后从游戏根目录启动 `MDRG_Trainer.exe`。
 
 ## 使用要点
 

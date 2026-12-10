@@ -5,6 +5,7 @@ Full evidence and acceptance data for each release lives in `docs/reports/` (new
 
 ## [Unreleased]
 
+- Added `tools/fetch-bepinex.ps1`: fetches BepInEx 6 (IL2CPP / win-x64) from `builds.bepinex.dev` and lays it out as `payload\`, so going from source to a running trainer no longer means hunting for a package by hand. Skips `dotnet\` by default (this game ships its own runtime); `-WithRuntime` includes it.
 - Stability soak test of the plugin after long idle periods plus hundreds of connections (not done yet).
 - Real measurement of inventory "reload on save change" and refresh cost with dozens of items (not done yet).
 

@@ -5,6 +5,7 @@
 
 ## [Unreleased]
 
+- 新增 `tools/fetch-bepinex.ps1`：从 `builds.bepinex.dev` 抓 BepInEx 6（IL2CPP / win-x64）并铺成 `payload\`，从源码到可运行不再需要手动去 GitHub 找包；默认跳过 `dotnet\`（本作自带运行时），`-WithRuntime` 可补。
 - 长时间挂机 + 上百次连接后的插件稳定性压测（尚未做）。
 - 背包页「换存档自动重读」与几十件物品时的刷新耗时实测（尚未做）。
 

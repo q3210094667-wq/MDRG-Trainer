@@ -45,9 +45,9 @@ The first launch after installing takes 20–40 s while IL2CPP interop assemblie
 
 **From source** (there is no `payload\` in the repo)
 
-1. Build `MDRG_Trainer.exe` and `MdrgBridge.dll` as described under Build.
-2. Grab the BepInEx 6 IL2CPP build from <https://github.com/BepInEx/BepInEx/releases> and extract it into the game root (`winhttp.dll`, `doorstop_config.ini`, `BepInEx\`).
-3. Drop `MdrgBridge.dll` into `BepInEx\plugins\`; `MDRG_Trainer.exe` can live anywhere (game root recommended).
+1. Run `pwsh -File tools\fetch-bepinex.ps1`. It pulls BepInEx 6 (IL2CPP / win-x64, latest bleeding-edge by default, pin with `-Version 793`) from the official build server <https://builds.bepinex.dev> and lays it out as `payload\` (`winhttp.dll`, `doorstop_config.ini`, `.doorstop_version`, `BepInEx\`: ~33 MB download, ~6.3 MB on disk). This game already ships a `dotnet\` runtime, so the script skips it by default; add `-WithRuntime` (+66 MB) for games that don't.
+2. Build `MDRG_Trainer.exe` and `MdrgBridge.dll` as described under Build, then put `MdrgBridge.dll` into `payload\BepInEx\plugins\` and `MDRG_Trainer.exe` into `payload\`.
+3. Double-click `安装组件.bat` (it copies the whole folder into the game root), then launch `MDRG_Trainer.exe` from the game root.
 
 ## Usage notes
 
