@@ -19,15 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-第三方组件 / Third-party components
-
-发布包 `payload/` 目录下的 BepInEx、doorstop、Harmony、Il2CppInterop 等文件
-版权归各自作者所有，按各自许可证分发（详见 docs/THIRD_PARTY.md），不在本 MIT 许可范围内；
-这些文件不纳入本仓库的版本管理。
-
-The BepInEx, doorstop, Harmony and Il2CppInterop binaries inside the release
-package's `payload/` remain under their own licenses (see docs/THIRD_PARTY.md)
-and are not versioned in this repository.
