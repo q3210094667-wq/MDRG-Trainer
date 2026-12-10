@@ -1,0 +1,38 @@
+# ---- 构建产物 / Build output ----
+bin/
+obj/
+dist/
+.vs/
+*.user
+
+# ---- 运行时产物 / Runtime artifacts ----
+logs/
+*.log
+*.log.1
+backups/
+config/mdrg.json
+
+# ---- 游戏派生数据：版权归原作，且可重新生成 ----
+# Game-derived data: copyrighted by the original author and reproducible.
+dump/
+gallery/
+
+# ---- 随发布包分发的第三方运行库（不在版本库内）----
+# Third-party runtime shipped with the release package, never in git.
+payload/
+
+# ---- 一次性调试脚本与官方安装脚本（本地保留，不公开）----
+tools/legacy/
+tools/dotnet-install.ps1
+
+# ---- 调试临时文件 / Scratch files ----
+screen.png
+be.html
+items_page.txt
+tools/bepinex.zip
+__pycache__/
+*.pyc
+
+# ---- 打包物 / Packages ----
+/*.zip
+/*.7z

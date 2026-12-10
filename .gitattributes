@@ -1,0 +1,22 @@
+# 统一换行与文本判定，避免 Windows/Linux 之间整文件 diff
+# 文本默认 LF；Windows 专属脚本保持 CRLF，双击/命令行都能直接用
+* text=auto eol=lf
+
+*.cs       text diff=csharp
+*.csproj   text
+*.xaml     text
+*.ps1      text eol=crlf
+*.bat      text eol=crlf
+*.py       text eol=lf
+*.md       text
+*.json     text
+*.ini      text
+*.config   text
+
+# 二进制
+*.dll      binary
+*.exe      binary
+*.pdb      binary
+*.png      binary
+*.jpg      binary
+*.zip      binary
