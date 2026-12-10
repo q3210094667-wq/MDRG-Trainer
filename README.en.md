@@ -31,7 +31,7 @@ It ships as a self-contained single-file WPF app plus an in-game BepInEx plugin;
 
 ## Install
 
-> This repository holds source only — **no `payload\`** (BepInEx runtime + compiled plugin). End users should grab `MDRG修改器_vX.Y.Z.zip` from Releases; it is a ready-to-run trainer folder. Building it yourself is covered under "From source" below.
+> This repository holds source only — **no `payload\`** (BepInEx runtime + compiled plugin). End users should grab the release package `MDRG-Trainer_vX.Y.Z_windows-x64.zip` (named `dist\MDRG修改器_vX.Y.Z.zip` when built locally; same content) — it is a ready-to-run trainer folder. Building it yourself is covered under "From source" below.
 
 **Recommended: run `安装组件.bat`** with the trainer folder placed inside the game root (next to `My Dystopian Robot Girlfriend.exe`), or drag the game folder onto it. It validates the game executable, copies `payload` with robocopy, then verifies `winhttp.dll` and `BepInEx\plugins\MdrgBridge.dll`.
 

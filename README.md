@@ -31,7 +31,7 @@
 
 ## 安装
 
-> 仓库只放源码，**不含 `payload\`**（BepInEx 运行库与编译好的插件）。普通用户请直接用 Release 里的 `MDRG修改器_vX.Y.Z.zip`，解压后就是一个完整可用的修改器文件夹；从源码自己装的步骤见下方「从源码装配」。
+> 仓库只放源码，**不含 `payload\`**（BepInEx 运行库与编译好的插件）。普通用户请直接用 Release 里的发布包 `MDRG-Trainer_vX.Y.Z_windows-x64.zip`（本地打包时叫 `dist\MDRG修改器_vX.Y.Z.zip`，内容一致），解压后就是一个完整可用的修改器文件夹；从源码自己装的步骤见下方「从源码装配」。
 
 **推荐：双击 `安装组件.bat`**，把整个修改器文件夹放进游戏根目录（与 `My Dystopian Robot Girlfriend.exe` 同层），或按提示拖入游戏目录。脚本会校验游戏主程序、用 robocopy 复制 `payload`，最后确认 `winhttp.dll` 与 `BepInEx\plugins\MdrgBridge.dll` 到位。
 

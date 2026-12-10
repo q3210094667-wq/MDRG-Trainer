@@ -15,7 +15,7 @@ This repository contains only the trainer's own source and documentation. No gam
 
 获取方式二选一：
 
-1. 用本项目的**发布包**（`MDRG修改器_vX.Y.Z.zip`），里面已经带好 `payload/`（BepInEx 运行库 + 编译好的 `MdrgBridge.dll`），解压后双击 `安装组件.bat` 即可；
+1. 用本项目的**发布包**（Release 里的 `MDRG-Trainer_vX.Y.Z_windows-x64.zip`），里面已经带好 `payload/`（BepInEx 运行库 + 编译好的 `MdrgBridge.dll`），解压后双击 `安装组件.bat` 即可；
 2. 跑 `pwsh -File tools\fetch-bepinex.ps1`，它会从官方构建站 <https://builds.bepinex.dev> 取 BepInEx 6（IL2CPP / win-x64，默认 be.793 之后的最新 bleeding-edge）并铺成 `payload\`；再把编译好的 `MdrgBridge.dll` 放进 `payload\BepInEx\plugins\`，用 `安装组件.bat` 装进游戏。也可以手动从同一站点下载 zip 解压到游戏根目录。
 
 若你重新分发带 `payload/` 的整包，请保留 BepInEx 原始文件与许可证声明，并遵守 LGPL-2.1 对动态链接库的要求。
