@@ -45,7 +45,8 @@ if ($LASTEXITCODE -ne 0) { throw "编译失败（exit $LASTEXITCODE）" }
 
 $exe = Join-Path $outDir "MDRG_Trainer.exe"
 if (-not (Test-Path $exe)) { throw "没生成 MDRG_Trainer.exe" }
-$version = (Get-Item $exe).VersionInfo.ProductVersion
+# ProductVersion 形如 1.5.4+<git sha>，文件名只取前面的语义版本
+$version = ((Get-Item $exe).VersionInfo.ProductVersion -split '\+')[0].TrimStart('v')
 $size = (Get-Item $exe).Length
 $hash = (Get-FileHash $exe -Algorithm SHA256).Hash.Substring(0, 12)
 Write-Step "产物 v$version  $('{0:N0}' -f $size) B  SHA256:$hash"
