@@ -84,10 +84,13 @@ if ($Package) {
     if (-not (Test-Path $payloadDir)) { throw "缺少 dist\MDRG修改器 骨架目录，无法打包" }
     Write-Step "刷新 dist\MDRG修改器 内的 EXE 与文档"
     Copy-Item $exe (Join-Path $payloadDir "MDRG_Trainer.exe") -Force
-    foreach ($f in @("README.md", "README.en.md", "CHANGELOG.md", "CHANGELOG.en.md", "LICENSE", "安装组件.bat")) {
+    foreach ($f in @("README.md", "README.en.md", "CHANGELOG.md", "CHANGELOG.en.md", "LICENSE", "NOTICE", "安装组件.bat", "一键启动.bat")) {
         $src = Join-Path $root $f
         if (Test-Path $src) { Copy-Item $src (Join-Path $payloadDir $f) -Force }
     }
+    $toolsOut = Join-Path $payloadDir "tools"
+    New-Item -ItemType Directory -Force -Path $toolsOut | Out-Null
+    Copy-Item (Join-Path $root "tools\launcher.ps1") $toolsOut -Force
     $docsOut = Join-Path $payloadDir "docs"
     New-Item -ItemType Directory -Force -Path $docsOut | Out-Null
     Copy-Item (Join-Path $root "docs\*") $docsOut -Recurse -Force

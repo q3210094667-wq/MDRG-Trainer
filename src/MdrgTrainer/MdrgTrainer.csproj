@@ -9,7 +9,7 @@
     <AssemblyName>MDRG_Trainer</AssemblyName>
     <RootNamespace>MdrgTrainer</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Version>1.5.4</Version>
+    <Version>1.5.5</Version>
     <Product>MDRG 修改器</Product>
     <AssemblyTitle>My Dystopian Robot Girlfriend 修改器</AssemblyTitle>
     <Company>MDRG</Company>

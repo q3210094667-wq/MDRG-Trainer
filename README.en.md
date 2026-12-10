@@ -33,13 +33,17 @@ It ships as a self-contained single-file WPF app plus an in-game BepInEx plugin;
 
 > This repository holds source only — **no `payload\`** (BepInEx runtime + compiled plugin). End users should grab the release package `MDRG-Trainer_vX.Y.Z_windows-x64.zip` (named `dist\MDRG修改器_vX.Y.Z.zip` when built locally; same content) — it is a ready-to-run trainer folder. Building it yourself is covered under "From source" below.
 
-**Recommended: run `安装组件.bat`** with the trainer folder placed inside the game root (next to `My Dystopian Robot Girlfriend.exe`), or drag the game folder onto it. It validates the game executable, copies `payload` with robocopy, then verifies `winhttp.dll` and `BepInEx\plugins\MdrgBridge.dll`.
+**Lazy path: extract, double-click `一键启动.bat`. That's it.**
+
+The launcher locates the game by itself (current folder, parent folder, Steam libraries, Desktop/Downloads/Documents folders containing `My Dystopian Robot Girlfriend.exe`), installs or updates the bundled components when needed, then starts the game and the trainer in the right order. If it cannot find the game it keeps the window open so you can drag the folder in. Dry run: `pwsh -File tools\launcher.ps1 -DryRun`; install only: `-NoLaunch`.
 
 **Manual (three steps)**
 
 1. Copy everything in `payload\` into the game root (`winhttp.dll`, `doorstop_config.ini`, `.doorstop_version`, `BepInEx\`).
 2. Make sure `BepInEx\plugins\MdrgBridge.dll` exists.
 3. Run `MDRG_Trainer.exe`.
+
+You can also run `安装组件.bat` and drag the game folder onto it — same effect as the manual copy, components only (no launching).
 
 The first launch after installing takes 20–40 s while IL2CPP interop assemblies are generated; "game is running but not attached yet" during that window is expected. If the bundled plugin is newer than the installed one, the trainer syncs it automatically (effective on the next game launch).
 

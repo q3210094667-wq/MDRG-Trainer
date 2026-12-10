@@ -5,9 +5,17 @@
 
 ## [Unreleased]
 
-- 新增 `tools/fetch-bepinex.ps1`：从 `builds.bepinex.dev` 抓 BepInEx 6（IL2CPP / win-x64）并铺成 `payload\`，从源码到可运行不再需要手动去 GitHub 找包；默认跳过 `dotnet\`（本作自带运行时），`-WithRuntime` 可补。
 - 长时间挂机 + 上百次连接后的插件稳定性压测（尚未做）。
 - 背包页「换存档自动重读」与几十件物品时的刷新耗时实测（尚未做）。
+
+## [1.5.5] - 2026-12-10
+
+### 新增
+
+- **一键启动懒人包**：解压后双击 `一键启动.bat` 即可，自动完成找游戏目录 → 检查/安装/更新组件 → 启动游戏与修改器。游戏目录会依次在自身目录、上级目录、`MDRG_GAME`、Steam 库（读 `libraryfolders.vdf`）、桌面/下载/文档里查找，找不到时把窗口留给你拖目录进去。
+- `tools/launcher.ps1`：上面那套逻辑的实现，支持 `-DryRun`（只检测）、`-NoLaunch`（只装不启动）、`-GameRoot`（指定游戏目录）；Windows PowerShell 5.1 与 PowerShell 7 都可以跑，懒人包在没有 pwsh 的机器上会自动回退到 `powershell.exe`。
+- 装了组件但插件版本不一致时会自动覆盖更新；游戏正在运行时只同步能写的部分，并提示重进游戏生效。
+- 发布包同时保留手动路径：`安装组件.bat`（只装组件）与手动复制 `payload\`。
 
 ## [1.5.4] - 2026-12-10
 
@@ -15,6 +23,7 @@
 
 - 背包「位置」按 `ItemLocationEnum` 本地化：`0/1/2` → 「在家 / 随身 / 借自商店」，未知值显示「未知(n)」。真机验证了 0 与 1 两条路径（写入 `itemLocation` 后切页重载、再改回）。
 - 旧文档归档到 `docs/archive/`，仓库根只保留当前版本说明。
+- 新增 `tools/fetch-bepinex.ps1`：从 `builds.bepinex.dev` 抓 BepInEx 6（IL2CPP / win-x64）并铺成 `payload\`，默认跳过 `dotnet\`（本作自带运行时），`-WithRuntime` 可补。
 - 新增发布包 `dist\MDRG修改器_v1.5.4.zip`（解压即用）。
 
 ## [1.5.3] - 2026-12-10

@@ -33,13 +33,17 @@
 
 > 仓库只放源码，**不含 `payload\`**（BepInEx 运行库与编译好的插件）。普通用户请直接用 Release 里的发布包 `MDRG-Trainer_vX.Y.Z_windows-x64.zip`（本地打包时叫 `dist\MDRG修改器_vX.Y.Z.zip`，内容一致），解压后就是一个完整可用的修改器文件夹；从源码自己装的步骤见下方「从源码装配」。
 
-**推荐：双击 `安装组件.bat`**，把整个修改器文件夹放进游戏根目录（与 `My Dystopian Robot Girlfriend.exe` 同层），或按提示拖入游戏目录。脚本会校验游戏主程序、用 robocopy 复制 `payload`，最后确认 `winhttp.dll` 与 `BepInEx\plugins\MdrgBridge.dll` 到位。
+**懒人版：解压 → 双击 `一键启动.bat`，就这一步。**
+
+`一键启动.bat` 会自己找游戏目录（当前文件夹、上级目录、Steam 库、桌面/下载/文档里带 `My Dystopian Robot Girlfriend.exe` 的文件夹都查），缺组件就装、组件旧了就更新，然后按正确顺序启动游戏和修改器。找不到游戏时它会把窗口留给你拖目录进去。只想检查不动手时：`pwsh -File tools\launcher.ps1 -DryRun`；只装不启动：`-NoLaunch`。
 
 **手动安装（三步）**
 
 1. `payload\` 的全部内容复制到游戏根目录（`winhttp.dll`、`doorstop_config.ini`、`.doorstop_version`、`BepInEx\`）；
 2. 确认 `游戏目录\BepInEx\plugins\MdrgBridge.dll` 存在；
 3. 双击 `MDRG_Trainer.exe`。
+
+也可以双击 `安装组件.bat`，把游戏目录拖进黑窗口，效果与手动复制相同（只装组件，不启动游戏）。
 
 首次启动游戏要生成 IL2CPP 互操作程序集，约 20~40 秒，这期间显示「游戏已运行，但还没接管」是正常的。修改器启动时若发现内置插件比游戏里的新，会自动同步（下次启动游戏生效）。
 

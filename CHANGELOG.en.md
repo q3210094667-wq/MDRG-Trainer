@@ -5,9 +5,17 @@ Full evidence and acceptance data for each release lives in `docs/reports/` (new
 
 ## [Unreleased]
 
-- Added `tools/fetch-bepinex.ps1`: fetches BepInEx 6 (IL2CPP / win-x64) from `builds.bepinex.dev` and lays it out as `payload\`, so going from source to a running trainer no longer means hunting for a package by hand. Skips `dotnet\` by default (this game ships its own runtime); `-WithRuntime` includes it.
 - Stability soak test of the plugin after long idle periods plus hundreds of connections (not done yet).
 - Real measurement of inventory "reload on save change" and refresh cost with dozens of items (not done yet).
+
+## [1.5.5] - 2026-12-10
+
+### Added
+
+- **One-click lazy pack**: extract, double-click `一键启动.bat`. It finds the game folder (self, parent, `MDRG_GAME`, Steam libraries via `libraryfolders.vdf`, Desktop/Downloads/Documents), installs or updates the bundled components only when needed, then starts the game and the trainer in the right order. If nothing is found it waits for you to drag the folder in.
+- `tools/launcher.ps1`: the implementation behind the batch file, with `-DryRun` (detect only), `-NoLaunch` (install only) and `-GameRoot` (explicit path). Runs on Windows PowerShell 5.1 as well as PowerShell 7 — the pack falls back to `powershell.exe` where `pwsh` is absent.
+- Component updates are hash-compared: a different bundled plugin overwrites the installed one; while the game is running only writable parts are synced and you are told to restart the game.
+- The pack keeps the manual routes too: `安装组件.bat` (components only) and copying `payload\` by hand.
 
 ## [1.5.4] - 2026-12-10
 
@@ -15,6 +23,7 @@ Full evidence and acceptance data for each release lives in `docs/reports/` (new
 
 - Inventory "location" is localised via `ItemLocationEnum`: `0/1/2` → 在家 (at home) / 随身 (carried) / 借自商店 (borrowed from shop); unknown values render as `未知(n)`. Verified on a live game for both 0 and 1 (write `itemLocation`, reload the page, then restore).
 - Older documents moved to `docs/archive/`; the repo root keeps only current-version docs.
+- Added `tools/fetch-bepinex.ps1`: fetches BepInEx 6 (IL2CPP / win-x64) from `builds.bepinex.dev` into `payload\`; skips `dotnet\` by default, `-WithRuntime` includes it.
 - New release package `dist\MDRG修改器_v1.5.4.zip` (extract and run).
 
 ## [1.5.3] - 2026-12-10
